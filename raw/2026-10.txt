@@ -1,0 +1,129 @@
+# Fiscal Monitor transcription
+# report: 2026-10
+# source: https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor/2026/10.html
+# date modified: 2026-12-24
+# transcribed: 2026-12-25 (scheduled run, WebFetch)
+T1 | Budgetary transactions
+T1 | Revenues | 41,543 | 43,288 | 279,769 | 297,904
+T1 | Expenses
+T1 | Program expenses, excluding net actuarial losses and gains | -39,036 | -38,963 | -263,283 | -274,107
+T1 | Public debt charges | -4,370 | -4,826 | -31,950 | -34,977
+T1 | Budgetary balance, excluding net actuarial losses and gains | -1,863 | -501 | -15,464 | -11,180
+T1 | Net actuarial (losses) gains | -415 | 30 | -2,905 | 210
+T1 | Budgetary balance (deficit/surplus) | -2,278 | -471 | -18,369 | -10,970
+T1 | Non-budgetary transactions | -7,163 | -11,257 | -46,264 | -74,548
+T1 | Financial source/requirement | -9,441 | -11,728 | -64,633 | -85,518
+T1 | Net change in financing activities | 20,287 | 18,740 | 78,095 | 82,259
+T1 | Net change in cash balances | 10,846 | 7,012 | 13,462 | -3,259
+T1 | Cash balance at end of period | | | 59,603 | 45,078
+T2 | Tax revenues
+T2 | Income taxes
+T2 | Personal | 17,960 | 19,505 | 8.6 | 125,939 | 135,857 | 7.9
+T2 | Corporate | 8,516 | 8,012 | -5.9 | 52,563 | 52,821 | 0.5
+T2 | Non-resident | 1,296 | 1,523 | 17.5 | 7,519 | 8,648 | 15.0
+T2 | Total income tax revenues | 27,772 | 29,040 | 4.6 | 186,021 | 197,326 | 6.1
+T2 | Other taxes and duties
+T2 | Goods and Services Tax | 6,052 | 5,819 | -3.8 | 32,964 | 35,263 | 7.0
+T2 | Energy taxes | 502 | -4 | -100.8 | 3,305 | 1,248 | -62.2
+T2 | Customs import duties | 660 | 1,029 | 55.9 | 7,198 | 5,530 | -23.2
+T2 | Other taxes, excise taxes and duties | 566 | 551 | -2.7 | 4,287 | 4,339 | 1.2
+T2 | Total other taxes and duties | 7,780 | 7,395 | -4.9 | 47,754 | 46,380 | -2.9
+T2 | Total tax revenues | 35,552 | 36,435 | 2.5 | 233,775 | 243,706 | 4.2
+T2 | Employment Insurance premiums | 1,892 | 1,997 | 5.5 | 18,495 | 19,347 | 4.6
+T2 | Other revenues | 4,099 | 4,856 | 18.5 | 27,499 | 34,851 | 26.7
+T2 | Total revenues | 41,543 | 43,288 | 4.2 | 279,769 | 297,904 | 6.5
+T3 | Major transfers to persons
+T3 | Old Age Security program | 6,960 | 7,399 | 6.3 | 47,577 | 50,321 | 5.8
+T3 | Employment Insurance benefits | 1,816 | 2,046 | 12.7 | 15,551 | 16,235 | 4.4
+T3 | Children's benefits | 2,576 | 2,616 | 1.6 | 17,173 | 17,847 | 3.9
+T3 | Total major transfers to persons | 11,352 | 12,061 | 6.2 | 80,301 | 84,403 | 5.1
+T3 | Major transfers to provinces, territories and municipalities
+T3 | Canada Health Transfer | 4,557 | 4,785 | 5.0 | 31,899 | 33,500 | 5.0
+T3 | Canada Social Transfer | 1,451 | 1,495 | 3.0 | 10,159 | 10,464 | 3.0
+T3 | Equalization | 2,181 | 2,263 | 3.8 | 15,266 | 15,844 | 3.8
+T3 | Territorial Formula Financing | 373 | 397 | 6.4 | 3,623 | 3,857 | 6.5
+T3 | Canada-wide early learning and child care | - | - | n/a | 2,416 | 2,050 | -15.1
+T3 | Build Communities Strong Fund - Community Stream | - | 475 | n/a | 1,243 | 1,708 | 37.4
+T3 | Health agreements with provinces/territories2 | - | 4 | n/a | 2,150 | 913 | -57.5
+T3 | Other fiscal arrangements3 | -668 | -677 | -1.3 | -4,453 | -5,018 | -12.7
+T3 | Total major transfers to provinces, territories and municipalities | 7,894 | 8,742 | 10.7 | 62,303 | 63,318 | 1.6
+T3 | Pollution pricing proceeds returned to Canadians | 76 | 27 | -64.5 | 2,723 | 446 | -83.6
+T3 | Direct program expenses
+T3 | Other transfer payments | 8,392 | 7,641 | -8.9 | 47,305 | 51,231 | 8.3
+T3 | Operating expenses | 11,322 | 10,492 | -7.3 | 70,651 | 74,709 | 5.7
+T3 | Total direct program expenses | 19,714 | 18,133 | -8.0 | 117,956 | 125,940 | 6.8
+T3 | Total program expenses, excluding net actuarial losses and gains | 39,036 | 38,963 | -0.2 | 263,283 | 274,107 | 4.1
+T3 | Public debt charges | 4,370 | 4,826 | 10.4 | 31,950 | 34,977 | 9.5
+T3 | Total expenses, excluding net actuarial losses and gains | 43,406 | 43,789 | 0.9 | 295,233 | 309,084 | 4.7
+T3 | Net actuarial losses (gains) | 415 | -30 | -107.2 | 2,905 | -210 | -107.2
+T3 | Total expenses | 43,821 | 43,759 | -0.1 | 298,138 | 308,874 | 3.6
+T4 | Transfer payments | 27,714 | 28,471 | 2.7 | 192,632 | 199,398 | 3.5
+T4 | Other expenses
+T4 | Personnel, excluding net actuarial losses and gains | 6,874 | 6,188 | -10.0 | 44,306 | 42,808 | -3.4
+T4 | Transportation and communications | 271 | 311 | 14.8 | 1,520 | 1,693 | 11.4
+T4 | Information | 46 | 38 | -17.4 | 216 | 231 | 6.9
+T4 | Professional and special services | 1,846 | 1,863 | 0.9 | 9,472 | 12,704 | 34.1
+T4 | Rentals | 445 | 475 | 6.7 | 2,931 | 2,930 | 0.0
+T4 | Repair and maintenance | 406 | 488 | 20.2 | 2,028 | 2,382 | 17.5
+T4 | Utilities, materials and supplies | 218 | 198 | -9.2 | 1,564 | 1,788 | 14.3
+T4 | Other subsidies and expenses | 754 | 429 | -43.1 | 5,204 | 6,849 | 31.6
+T4 | Amortization of tangible capital assets | 451 | 481 | 6.7 | 3,324 | 3,239 | -2.6
+T4 | Net loss on disposal of assets | 11 | 21 | 90.9 | 86 | 85 | -1.2
+T4 | Total other expenses | 11,322 | 10,492 | -7.3 | 70,651 | 74,709 | 5.7
+T4 | Total program expenses, excluding net actuarial losses and gains | 39,036 | 38,963 | -0.2 | 263,283 | 274,107 | 4.1
+T4 | Public debt charges | 4,370 | 4,826 | 10.4 | 31,950 | 34,977 | 9.5
+T4 | Total expenses, excluding net actuarial losses and gains | 43,406 | 43,789 | 0.9 | 295,233 | 309,084 | 4.7
+T4 | Net actuarial losses (gains) | 415 | -30 | -107.2 | 2,905 | -210 | -107.2
+T4 | Total expenses | 43,821 | 43,759 | -0.1 | 298,138 | 308,874 | 3.6
+T5 | Budgetary balance (deficit/surplus) | -2,278 | -471 | -18,369 | -10,970
+T5 | Non-budgetary transactions
+T5 | Accounts payable, accrued liabilities and accounts receivable | 338 | -3,837 | -13,876 | -23,533
+T5 | Pensions, other future benefits, and other liabilities | 836 | 189 | 6,437 | 1,190
+T5 | Foreign exchange accounts and derivatives | -4,121 | 23 | 563 | -1,866
+T5 | Loans, investments and advances | -2,021 | -5,800 | -32,644 | -40,940
+T5 | Non-financial assets | -2,195 | -1,832 | -6,744 | -9,399
+T5 | Total non-budgetary transactions | -7,163 | -11,257 | -46,264 | -74,548
+T5 | Financial source/requirement | -9,441 | -11,728 | -64,633 | -85,518
+T6 | Financial source/requirement | -9,441 | -11,728 | -64,633 | -85,518
+T6 | Net increase (+)/decrease (-) in financing activities
+T6 | Unmatured debt transactions
+T6 | Canadian currency borrowings
+T6 | Marketable bonds | 17,621 | 25,778 | 59,214 | 67,397
+T6 | Treasury bills | 167 | -6,946 | 20,789 | 15,934
+T6 | Total Canadian currency borrowings | 17,788 | 18,832 | 80,003 | 83,331
+T6 | Foreign currency borrowings | 2,517 | -69 | -2,016 | -879
+T6 | Total market debt transactions | 20,305 | 18,763 | 77,987 | 82,452
+T6 | Obligations related to capital leases and other unmatured debt | -18 | -23 | 108 | -193
+T6 | Net change in financing activities | 20,287 | 18,740 | 78,095 | 82,259
+T6 | Change in cash balance | 10,846 | 7,012 | 13,462 | -3,259
+T6 | Cash balance at end of period | | | 59,603 | 45,078
+T7 | Liabilities
+T7 | Accounts payable and accrued liabilities | 273,362 | 251,679 | -21,683
+T7 | Interest-bearing debt
+T7 | Unmatured debt
+T7 | Payable in Canadian currency
+T7 | Marketable bonds | 1,280,430 | 1,347,827 | 67,397
+T7 | Treasury bills | 283,361 | 299,295 | 15,934
+T7 | Subtotal | 1,563,791 | 1,647,122 | 83,331
+T7 | Payable in foreign currencies | 23,155 | 22,276 | -879
+T7 | Obligations related to capital leases and other unmatured debt | 4,702 | 4,509 | -193
+T7 | Total unmatured debt | 1,591,648 | 1,673,907 | 82,259
+T7 | Pension and other liabilities
+T7 | Public sector pensions | 160,159 | 154,048 | -6,111
+T7 | Other employee and veteran future benefits | 233,842 | 241,563 | 7,721
+T7 | Other liabilities | 7,720 | 7,300 | -420
+T7 | Total pension and other liabilities | 401,721 | 402,911 | 1,190
+T7 | Total interest-bearing debt | 1,993,369 | 2,076,818 | 83,449
+T7 | Foreign exchange accounts liabilities | 46,333 | 46,502 | 169
+T7 | Derivatives1 | 5,267 | 3,323 | -1,944
+T7 | Total liabilities | 2,318,331 | 2,378,322 | 59,991
+T7 | Financial assets
+T7 | Cash and accounts receivable | 297,488 | 296,079 | -1,409
+T7 | Foreign exchange accounts assets | 194,687 | 196,452 | 1,765
+T7 | Derivatives1 | 1,751 | 104 | -1,647
+T7 | Loans, investments, and advances (net of allowances)2 | 341,106 | 383,778 | 42,672
+T7 | Public sector pension assets | 31,535 | 31,535 | -
+T7 | Total financial assets | 866,567 | 907,948 | 41,381
+T7 | Net debt | 1,451,764 | 1,470,374 | 18,610
+T7 | Non-financial assets | 145,650 | 155,049 | 9,399
+T7 | Federal debt (accumulated deficit) | 1,306,114 | 1,315,325 | 9,211
