@@ -35328,3 +35328,124 @@ date,fiscalyear,year,month,fyear,fymon,tablenum,title,rowid,id,name,prior_year,t
 2026m9,2026/27,2026,9,2026,6,7,Table 7 Condensed statement of assets and liabilities $ millions,29,743,Net Debt,"1,451,764","1,467,961",,
 2026m9,2026/27,2026,9,2026,6,7,Table 7 Condensed statement of assets and liabilities $ millions,30,744,Non-Financial Assets,"145,650","153,218",,
 2026m9,2026/27,2026,9,2026,6,7,Table 7 Condensed statement of assets and liabilities $ millions,31,745,Federal Debt(Accumulated Deficit),"1,306,114","1,314,743",,
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,3,100,Budgetary Transactions,,,,
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,4,101,Revenues,"41,543","43,288","279,769","297,904"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,5,102,Expenses,,,,
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,6,104,Program Expenses,"-39,451","-38,933","-266,188","-273,897"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,7,105,Public Debt Charges,"-4,370","-4,826","-31,950","-34,977"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,8,106,"Budgetary Balance, Excluding Net Actuarial Losses","-1,863",-501,"-15,464","-11,180"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,9,107,Net Actuarial Losses,-415,30,"-2,905",210
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,10,108,Budgetary Balance(Deficit/Surplus),"-2,278",-471,"-18,369","-10,970"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,11,110,Non-Budgetary Transactions,"-7,163","-11,257","-46,264","-74,548"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,12,111,Financial Requirements/Source,"-9,441","-11,728","-64,633","-85,518"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,13,113,Net Change In Financing Activities,"20,287","18,740","78,095","82,259"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,14,114,Net Change in Cash Balances,"10,846","7,012","13,462","-3,259"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,15,116,Cash Balance At End Of Period,,,"59,603","45,078"
+2026m10,2026/27,2026,10,2026,7,1,Table 1 Summary statement of transactions,9006,103,"Program Expenses, Excluding Net Actuarial Losses","-39,036","-38,963","-263,283","-274,107"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,4,200,Tax Revenues,,,,
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,5,201,Income Taxes,,,,
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,6,202,Personal Income Tax,"17,960","19,505","125,939","135,857"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,7,203,Corporate Income Tax,"8,516","8,012","52,563","52,821"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,8,204,Non-Resident Income Tax,"1,296","1,523","7,519","8,648"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,9,205,Total Income Tax Revenues,"27,772","29,040","186,021","197,326"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,10,206,Other Taxes And Duties,,,,
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,11,207,Goods And Services Tax,"6,052","5,819","32,964","35,263"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,12,208,Energy Taxes,502,-4,"3,305","1,248"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,13,209,Customs Import Duties,660,"1,029","7,198","5,530"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,14,210,Other Excise Taxes And Duties,566,551,"4,287","4,339"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,15,211,Total Other Taxes And Duties,"7,780","7,395","47,754","46,380"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,16,213,Total Tax Revenues,"35,552","36,435","233,775","243,706"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,18,215,Employment Insurance Premium Revenues,"1,892","1,997","18,495","19,347"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,19,217,Other Revenues,"4,099","4,856","27,499","34,851"
+2026m10,2026/27,2026,10,2026,7,2,Table 2 Revenues,20,218,Total Revenues,"41,543","43,288","279,769","297,904"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,4,301,Major Transfers To Persons,,,,
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,5,304,Elderly Benefits,"6,960","7,399","47,577","50,321"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,6,305,Employment Insurance Benefits,"1,816","2,046","15,551","16,235"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,8,310,Children's Benefits,"2,576","2,616","17,173","17,847"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,9,311,Total Major Transfers To Persons,"11,352","12,061","80,301","84,403"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,10,313,Major Transfers To Other Levels Of Government,,,,
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,11,318,Canada Health Transfer,"4,557","4,785","31,899","33,500"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,12,319,Canada Social Transfer,"1,451","1,495","10,159","10,464"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,13,323,Equalization,"2,181","2,263","15,266","15,844"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,14,324,Territorial Formula Financing,373,397,"3,623","3,857"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,15,384,Canada-wide early learning and child care,0,0,"2,416","2,050"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,16,325,Build Communities Strong Fund - Community Stream,0,475,"1,243","1,708"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,17,781,Health Agreements With Provinces/Territories,0,4,"2,150",913
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,18,327,Other Fiscal Arrangements,-668,-677,"-4,453","-5,018"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,19,328,Total Major Transfers To Other Levels Of Government,"7,894","8,742","62,303","63,318"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,20,344,Fuel Charge Proceeds Returned,76,27,"2,723",446
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,21,333,Direct Program Expenses,,,,
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,22,346,Other Transfer Payments,"8,392","7,641","47,305","51,231"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,23,365,Operating Expenses,"11,322","10,492","70,651","74,709"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,24,368,Total Direct Program Expenses,"19,714","18,133","117,956","125,940"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,25,369,"Total Program Expenses, Excluding Net Actuarial Losses","39,036","38,963","263,283","274,107"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,26,370,Public Debt Charges,"4,370","4,826","31,950","34,977"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,27,371,"Total Expenses, Excluding Net Actuarial Losses","43,406","43,789","295,233","309,084"
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,28,372,Net Actuarial Losses,415,-30,"2,905",-210
+2026m10,2026/27,2026,10,2026,7,3,Table 3 Expenses,29,376,Total Expenses,"43,821","43,759","298,138","308,874"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,4,400,Transfer Payments,"27,714","28,471","192,632","199,398"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,5,401,Other Expenses,,,,
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,6,403,"Personnel, Excluding Net Actuarial Losses","6,874","6,188","44,306","42,808"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,7,404,Transportation And Communications,271,311,"1,520","1,693"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,8,405,Information,46,38,216,231
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,9,406,Professional And Special Services,"1,846","1,863","9,472","12,704"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,10,407,Rentals,445,475,"2,931","2,930"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,11,408,Repair And Maintenance,406,488,"2,028","2,382"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,12,409,"Utilities, Materials And Supplies",218,198,"1,564","1,788"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,13,410,Other Subsidies And Expenses,754,429,"5,204","6,849"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,14,411,Amortization Of Tangible Capital Assets,451,481,"3,324","3,239"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,15,412,Net Loss On Disposal Of Assets,11,21,86,85
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,16,413,Total Other Expenses,"11,322","10,492","70,651","74,709"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,17,414,"Total Program Expenses, Excluding Net Actuarial Losses","39,036","38,963","263,283","274,107"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,18,415,Public Debt Charges,"4,370","4,826","31,950","34,977"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,19,416,"Total Expenses, Excluding Net Actuarial Losses","43,406","43,789","295,233","309,084"
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,20,417,Net Actuarial Losses,415,-30,"2,905",-210
+2026m10,2026/27,2026,10,2026,7,4,Table 4 Total expenses by object of expense,21,419,Total Expenses,"43,821","43,759","298,138","308,874"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,3,500,Budgetary Balance(Deficit/Surplus),"-2,278",-471,"-18,369","-10,970"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,4,501,Non-Budgetary Transactions,,,,
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,5,513,Accounts Payable And Accrued Liabilities and Accounts Receivable,338,"-3,837","-13,876","-23,533"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,6,515,"Pensions, Other Future Benefits, And Other Liabilities",836,189,"6,437","1,190"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,7,516,Foreign Exchange Transactions,"-4,121",23,563,"-1,866"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,8,518,"Loans, Investments And Advances","-2,021","-5,800","-32,644","-40,940"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,9,519,Non-Financial Assets,"-2,195","-1,832","-6,744","-9,399"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,10,520,Total Non-Budgetary Transactions,"-7,163","-11,257","-46,264","-74,548"
+2026m10,2026/27,2026,10,2026,7,5,Table 5 The budgetary balance and financial source/requirement,11,522,Financial Requirements/Source,"-9,441","-11,728","-64,633","-85,518"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,3,600,Financial Requirements/Source,"-9,441","-11,728","-64,633","-85,518"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,4,601,Net increase (+)/decrease (-) in financing activities,,,,
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,5,604,Unmatured Debt Transactions,,,,
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,6,605,Canadian Currency Borrowings,,,,
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,7,606,Marketable Bonds,"17,621","25,778","59,214","67,397"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,8,610,Treasury Bills,167,"-6,946","20,789","15,934"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,9,617,Total Canadian Currency Borrowings,"17,788","18,832","80,003","83,331"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,10,619,Foreign Currency Borrowings,"2,517",-69,"-2,016",-879
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,11,623,Total Market Debt Transactions,"20,305","18,763","77,987","82,452"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,12,626,Obligations Related To Capital Leases And Other Unmatured Debt,-18,-23,108,-193
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,13,628,Net Change In Financing Activities,"20,287","18,740","78,095","82,259"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,14,630,Change In Cash Balance,"10,846","7,012","13,462","-3,259"
+2026m10,2026/27,2026,10,2026,7,6,Table 6 Financial source/requirement and net financing activities,15,631,Cash Balance At End Of Period,,,"59,603","45,078"
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,2,700,Liabilities,,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,3,702,Accounts Payable And Accrued Liabilities,"273,362","251,679",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,4,704,Interest-Bearing Debt,,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,5,708,Unmatured Debt,,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,6,709,Payable In Canadian Dollars,,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,7,710,Marketable Bonds,"1,280,430","1,347,827",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,8,713,Treasury Bills,"283,361","299,295",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,9,721,Subtotal,"1,563,791","1,647,122",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,10,718,Payable In Foreign Currencies,"23,155","22,276",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,11,724,Obligations Related To Capital Leases And Other Unmatured Debt,"4,702","4,509",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,12,725,Total Unmatured Debt,"1,591,648","1,673,907",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,13,726,"Pensions, Other Future Benefits, And Other Liabilities",,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,14,727,Public Sector Pensions,"160,159","154,048",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,15,729,Other Employee And Veteran Future Benefits,"233,842","241,563",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,16,730,Other Liabilities,"7,720","7,300",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,17,731,Total Pension And Other Accounts,"401,721","402,911",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,18,732,Total Interest-Bearing Debt,"1,993,369","2,076,818",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,21,733,Total Liabilities,"2,318,331","2,378,322",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,22,734,Financial Assets,,,,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,23,736,Cash And Accounts Receivable,"297,488","296,079",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,26,739,"Loans, Investments And Advances(Net Of Allowances)","341,106","383,778",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,27,740,Public Sector Pension Assets,"31,535","31,535",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,28,741,Total Financial Assets,"866,567","907,948",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,29,743,Net Debt,"1,451,764","1,470,374",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,30,744,Non-Financial Assets,"145,650","155,049",,
+2026m10,2026/27,2026,10,2026,7,7,Table 7 Condensed statement of assets and liabilities $ millions,31,745,Federal Debt(Accumulated Deficit),"1,306,114","1,315,325",,
