@@ -3,3 +3,5 @@
 .Rproj.user/
 __pycache__/
 .DS_Store
+explorer/projections/output/
+Rplots.pdf

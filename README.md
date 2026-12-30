@@ -18,8 +18,8 @@ changes, and year-to-date figures against last month's report), appends the mont
 explorer with `explorer/build.R` and `explorer/validate.R`, and opens a pull request. The check
 report for each month is in `reports/`.
 
-After reviewing and merging the pull request, upload `explorer/fiscal_monitor.html` to
-financesofthenation.ca as before.
+After the pull request is merged, GitHub Pages republishes the explorer and the page on
+financesofthenation.ca, which embeds it, updates on its own. There is nothing to upload.
 
 Anything unusual (a renamed or new line, a table that doesn't add up, revisions) is resolved in
 the pull request and explained there. `CLAUDE.md` has the full procedure.
