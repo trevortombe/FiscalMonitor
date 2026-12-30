@@ -18,6 +18,7 @@
     * data/items.csv         -> every line: label, indentation, type, current or discontinued
     * data/tables.csv        -> the seven tables' titles and notes
     * model.js               -> the measures (changes, 12-month totals)
+    * projections/           -> the Projections tab: forecast, calculations, charts, settings
     * this file              -> layout (HTML), styling (CSS) and the interface (JS below)
 -->
 <style>
@@ -255,6 +256,29 @@
   .toast.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+  /* ---------- Projections tab ---------- */
+  /* html.proj is on while the Projections tab is open: its own settings replace the other tabs' */
+  html.proj .fm-only, html:not(.proj) .pj-only, .proj .dock-tabs { display: none !important; }
+  #pj-controls > [hidden], #pj-split-box[hidden] { display: none; }
+  #pj-controls .seg { grid-template-columns: repeat(var(--n, 3), 1fr); }
+  .pj .callout { margin: 0 0 12px; }
+  .pj .chart { min-height: 200px; }
+  .pj .panel-actions { margin: 6px 0 22px; }
+  .views { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
+  .views button, .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 3px 11px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink-2); }
+  .views button[aria-selected="true"], .chip[aria-pressed="true"] { background: var(--accent-weak); border-color: var(--accent); color: var(--ink); }
+  .views button:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { padding: 3px 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .lede { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); max-width: 900px; }
+  .lede b { white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; max-width: 560px; margin: 4px 0 10px; }
+  .slider label { font-size: 13.5px; font-weight: 600; }
+  .slider output { font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .slider input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+  .notes .tbl-wrap { max-width: 620px; margin: 4px 0 8px; }
+  #tip .note { color: var(--muted); margin-top: 4px; font-size: 12px; }
+
 /* tab row: arrow buttons for mouse users when tabs are off to the side (touch screens swipe instead) */
 .tabs-wrap{position:relative}
 .tab-arrow{display:none;position:absolute;top:0;z-index:2;width:30px;padding:0 0 2px;border:0;background:var(--surface);color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer}
@@ -272,8 +296,8 @@
 
   <details class="intro" id="intro" open>
     <summary>About this explorer and how to use it</summary>
-    <p>This tool tracks the federal government's finances month by month, as reported in the Department of Finance Canada's <i>Fiscal Monitor</i>, from <span class="m-first"></span> to <span class="m-last"></span>: revenues, expenses, the budgetary balance, borrowing and the balance sheet. It opens on 12-month totals of revenues and expenses over the whole period, with headline results from the latest report (<span class="m-last"></span>).</p>
-    <p><b>To use it,</b> pick lines from any of the seven Fiscal Monitor tables and choose how to measure them: monthly or year-to-date amounts, changes from a year or a month earlier, or 12-month totals, in dollars, inflation-adjusted dollars, per person or as a share of GDP. <b>Versus last year</b> sets every line of a table against the same period a year earlier, and <b>Monthly statement</b> shows the whole table as published in any month. Definitions, gaps and changes in the tables are in the <a href="#notes" data-goto="notes">Notes</a>.</p>
+    <p>Each month, the Department of Finance Canada reports how much the federal government raised, spent and borrowed in its <i>Fiscal Monitor</i>. You can explore every report here, from <span class="m-first"></span> to <span class="m-last"></span>. The first chart shows total revenues and expenses over the previous 12 months, and the cards above it show results for the fiscal year so far.</p>
+    <p>Pick any line from the seven tables in the report, then choose how to measure it. You can see monthly amounts, totals for the year to date, changes from a month or a year earlier, or 12-month totals. You can also adjust for inflation, population or the size of the economy. <b>Versus last year</b> compares each line with the same period a year earlier, <b>Projections</b> estimates where the full fiscal year will end up, and <b>Monthly statement</b> shows a table as it was published. The <a href="#notes" data-goto="notes">Notes</a> have definitions and explain the gaps in the data.</p>
   </details>
 
   <div class="layout">
@@ -293,9 +317,32 @@
       <div id="mon-box">
       <h2><label for="mon">Report month</label></h2>
       <select id="mon"></select>
-      <div class="hint">The headline cards, <b>Versus last year</b> and <b>Monthly statement</b> use this month's report.</div>
+      <div class="hint fm-only">Sets the report used for the headline cards, <b>Versus last year</b>, <b>Projections</b> and <b>Monthly statement</b>.</div>
+      <div class="hint pj-only">Pick an earlier report to see what we would have projected at the time.</div>
       </div>
 
+      <div class="pj-only" id="pj-controls">
+        <div data-views="proj month sure">
+          <h2 id="pj-meas-h">Show</h2>
+          <div class="seg" id="pj-meas" role="radiogroup" aria-labelledby="pj-meas-h"></div>
+        </div>
+        <div data-views="changed">
+          <h2 id="pj-vs-h">Compare the projection with</h2>
+          <div class="seg" id="pj-vs" role="radiogroup" aria-labelledby="pj-vs-h"></div>
+          <div id="pj-split-box">
+            <h2 id="pj-split-h">Break down by</h2>
+            <div class="seg" id="pj-split" role="radiogroup" aria-labelledby="pj-split-h"></div>
+            <div class="hint">Part of each change comes from the latest month being better or worse than expected. The rest comes from a new outlook for the months ahead.</div>
+          </div>
+        </div>
+        <div data-views="proj">
+          <h2>Compare with</h2>
+          <div class="chips" id="pj-years" role="group" aria-label="Earlier fiscal years"></div>
+          <div class="hint" id="pj-cmp-hint"></div>
+        </div>
+      </div>
+
+      <div class="fm-only" id="fm-controls">
       <h2 id="tbl-h2"><label for="tbl">Table</label></h2>
       <select id="tbl"></select>
 
@@ -305,7 +352,7 @@
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
         <div class="itemlist" id="itemlist" role="group" aria-labelledby="lines-head"></div>
         <div class="picker-foot">
-          <span class="hint">Up to 8 lines, from any table. Totals include the lines above them, so don't add them together.</span>
+          <span class="hint">Pick up to 8 lines from any table. Totals already include the lines above them, so don't add the two together.</span>
           <button class="btn" type="button" id="picker-done">Done</button>
         </div>
       </details>
@@ -327,8 +374,9 @@
       <select id="meas"></select>
       <div class="hint" id="meas-hint"></div>
       </div>
+      </div>
 
-      <div data-pane="years">
+      <div class="fm-only" data-pane="years">
       <hr class="pane-sep">
       <h2 class="pane-title">Months (over time)</h2>
       <div class="pair">
@@ -343,7 +391,7 @@
       </div>
       </div>
 
-      <div data-pane="dl">
+      <div class="fm-only" data-pane="dl">
       <hr class="pane-sep">
       <button class="btn full" type="button" id="dl-all">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5L8 11l3.5-3.5"/><path d="M2.5 13.5h11"/></svg>
@@ -363,6 +411,7 @@
       <div class="tabs" role="tablist" aria-label="Views">
         <button class="tab" role="tab" data-tab="time" aria-selected="true">Over time</button>
         <button class="tab" role="tab" data-tab="yoy" aria-selected="false">Versus last year</button>
+        <button class="tab" role="tab" data-tab="projections" aria-selected="false">Projections</button>
         <button class="tab" role="tab" data-tab="ttime" aria-selected="false">Table: over time</button>
         <button class="tab" role="tab" data-tab="stmt" aria-selected="false">Monthly statement</button>
         <button class="tab" role="tab" data-tab="notes" aria-selected="false">Notes</button>
@@ -378,6 +427,53 @@
         <div class="chart" id="chart-yoy"></div>
         <div class="panel-actions"><button class="btn" type="button" data-png="chart-yoy">Download PNG</button></div>
       </section>
+      <!-- Projections: six views, chosen with the buttons at the top (projections/interface.js) -->
+      <section class="panel pj" data-panel="projections" hidden>
+        <div class="callout" id="pj-closed" hidden></div>
+        <div class="callout" id="pj-month-note" hidden></div>
+        <div class="views" role="tablist" aria-label="Projection views">
+          <button type="button" role="tab" data-pj-tab="proj">Full year</button>
+          <button type="button" role="tab" data-pj-tab="month">Monthly</button>
+          <button type="button" role="tab" data-pj-tab="changed">What changed</button>
+          <button type="button" role="tab" data-pj-tab="sure">How sure?</button>
+          <button type="button" role="tab" data-pj-tab="drivers">Uncertainty drivers</button>
+          <button type="button" role="tab" data-pj-tab="table">Table</button>
+        </div>
+        <div data-pj-view="proj">
+          <p class="lede" id="pj-lede-proj"></p>
+          <div class="chart" id="pj-c-proj"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-proj">Download PNG</button></div>
+        </div>
+        <div data-pj-view="month" hidden>
+          <div class="chart" id="pj-c-month"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-month">Download PNG</button></div>
+        </div>
+        <div data-pj-view="changed" hidden>
+          <p class="lede" id="pj-lede-changed"></p>
+          <div class="chart" id="pj-c-changed"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-changed">Download PNG</button></div>
+        </div>
+        <div data-pj-view="sure" hidden>
+          <p class="lede" id="pj-lede-sure"></p>
+          <div class="chart" id="pj-c-dots"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-dots">Download PNG</button></div>
+          <div class="slider"><label for="pj-thr">How likely is a deficit larger than…</label><output id="pj-thr-v" for="pj-thr"></output><input type="range" id="pj-thr" min="0" max="100" step="1"></div>
+          <div class="chart" id="pj-c-density"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-density">Download PNG</button></div>
+          <div class="chart" id="pj-c-cone"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-cone">Download PNG</button></div>
+        </div>
+        <div data-pj-view="drivers" hidden>
+          <p class="lede" id="pj-lede-drivers"></p>
+          <div class="chart" id="pj-c-drivers"></div>
+          <div class="panel-actions"><button class="btn" type="button" data-png="pj-c-drivers">Download PNG</button></div>
+        </div>
+        <div data-pj-view="table" hidden>
+          <div class="tbl-wrap"><table id="pj-tbl"></table></div>
+          <div class="tbl-note" id="pj-tbl-note"></div>
+          <div class="panel-actions"><button class="btn" type="button" id="pj-csv">Download CSV</button></div>
+        </div>
+      </section>
       <section class="panel" data-panel="ttime" hidden>
         <div class="tbl-wrap"><table id="table-time"></table></div>
         <div class="tbl-note" id="ttime-note"></div>
@@ -391,51 +487,94 @@
 
       <section class="panel notes" data-panel="notes" hidden>
         <h3 id="n-about">What the data are</h3>
-        <p>The <a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html" target="_blank" rel="noopener"><i>Fiscal Monitor</i></a> is the Department of Finance Canada's monthly report on the federal government's financial results. Each report gives the month's figures and the fiscal year to date, each beside the same period a year earlier. This tool holds every report from <span class="m-first"></span> to <span class="m-last"></span>, compiled by Finances of the Nation.</p>
-        <p>The figures are unaudited. Results for a full fiscal year are finalized later in the <i>Annual Financial Report</i> and the <i>Public Accounts of Canada</i>, so the last months of a fiscal year in particular can differ from the final numbers. Fiscal years run from April to March: 2026/27 runs from April 1, 2026 to March 31, 2027. All amounts are in millions of dollars, not adjusted for inflation.</p>
+        <p>The <a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html" target="_blank" rel="noopener"><i>Fiscal Monitor</i></a> is the Department of Finance Canada's monthly report on the federal government's finances. Each one gives results for the month and for the fiscal year to date, alongside the same period a year earlier. Finances of the Nation has put together every report from <span class="m-first"></span> to <span class="m-last"></span>.</p>
+        <p>These figures are unaudited. The final numbers for a fiscal year come later, in the <i>Annual Financial Report</i> and the <i>Public Accounts of Canada</i>, and can differ from what the <i>Fiscal Monitor</i> showed, particularly in the last months of the year. Fiscal years run from April to March, so 2026/27 runs from April 1, 2026 to March 31, 2027. Amounts are in millions of dollars and are not adjusted for inflation unless you choose a different unit.</p>
 
         <h3 id="n-tables">The seven tables</h3>
         <ul>
-          <li><b>Table 1, Summary statement of transactions:</b> revenues, program expenses, public debt charges, the budgetary balance, and how the balance and non-budgetary transactions add up to the financial source or requirement. Finance Canada shows expenses, public debt charges and net actuarial losses as negative numbers in this table; here they are positive, as in Tables 3 and 4, so a rise in spending shows as a rise. The budgetary balance keeps its sign: a deficit is negative.</li>
-          <li><b>Table 2, Revenues:</b> by source. <b>Table 3, Expenses:</b> by program. <b>Table 4, Total expenses by object of expense</b> (personnel, rentals, transfers and so on), from April 2018.</li>
-          <li><b>Table 5</b> links the budgetary balance to the financial source or requirement, and <b>Table 6</b> shows how it was financed: borrowing by instrument and the change in cash. Positive numbers are a net source of funds and negative numbers a net requirement.</li>
-          <li><b>Table 7, Condensed statement of assets and liabilities:</b> balances at the end of the month against March 31 of the previous fiscal year. It is not in every report; it usually appears once the previous year's accounts are published.</li>
+          <li><b>Table 1</b> is the summary. It has revenues, program expenses, public debt charges and the budgetary balance, and then adds non-budgetary transactions to get the financial source or requirement. Finance Canada shows expenses, public debt charges and net actuarial losses as negative numbers in this table. We show them as positive, as in Tables 3 and 4, so an increase in spending looks like an increase. The budgetary balance keeps its sign, so a deficit is negative.</li>
+          <li><b>Table 2</b> has revenues by source, <b>Table 3</b> has expenses by program, and <b>Table 4</b> has expenses by type (personnel, rentals, transfers and so on). Table 4 starts in April 2018.</li>
+          <li><b>Table 5</b> goes from the budgetary balance to the financial source or requirement, and <b>Table 6</b> shows how it was financed through borrowing and changes in cash. Positive numbers are a net source of funds and negative numbers are a net requirement.</li>
+          <li><b>Table 7</b> has federal assets and liabilities at the end of the month, compared with March 31 of the previous fiscal year. It isn't in every report. It usually appears once the previous year's accounts have been published.</li>
         </ul>
 
         <h3 id="n-measures">Measures</h3>
         <ul>
-          <li><b>Monthly</b> uses the month's figures and <b>Year to date</b> the fiscal-year-to-date figures, from April to the report month. In April the two are the same, so where an April year-to-date figure is missing from the dataset the monthly figure is used.</li>
-          <li><b>Change from a year earlier</b> compares with the prior-year figure <em>as published in the same report</em>. Finance Canada sometimes restates prior-year figures, so this can differ from the change between two reports a year apart.</li>
-          <li><b>Change from the previous month</b> compares two consecutive reports, so it is blank where a month is missing. In <b>Year to date</b>, it shows the month's addition to the year-to-date total (and resets each April).</li>
-          <li><b>12-month total</b> adds up the last twelve monthly figures, ending in the month shown. It smooths out the strong seasonal pattern in monthly revenue and spending and needs all twelve months.</li>
-          <li>Per cent changes divide by the absolute value of the earlier figure, so a deficit that shrinks shows as a positive change.</li>
-          <li>Cash balances (Tables 1 and 6) are published only in the year-to-date columns, and Table 7 only as balances; they are the same in both views. For Table 7 lines, the comparison is with March 31 of the previous fiscal year, not with the same month a year earlier.</li>
+          <li><b>Monthly</b> is the amount for the month alone, and <b>Year to date</b> adds up from April to the report month. The two are the same in April, so we use the monthly figure if an April year-to-date figure is missing.</li>
+          <li><b>Change from a year earlier</b> uses the prior-year figure <em>as published in the same report</em>. Finance Canada sometimes restates last year's numbers, so this can differ from what you'd get by comparing two reports a year apart.</li>
+          <li><b>Change from the previous month</b> compares two reports in a row, so it's blank if one is missing. If you choose <b>Year to date</b>, it shows how much the month added to the total for the year. That total starts over each April.</li>
+          <li><b>12-month total</b> adds up the last 12 months, ending with the month shown. Federal revenues and spending follow a strong seasonal pattern, and this smooths it out. All 12 months need to be available.</li>
+          <li>Per cent changes are relative to the size of the earlier figure, ignoring its sign. A deficit that shrinks is therefore a positive change.</li>
+          <li>Cash balances (Tables 1 and 6) are published only in the year-to-date columns, and Table 7 has only balances. Both are the same whether you choose Monthly or Year to date. Lines from Table 7 are compared with March 31 of the previous fiscal year rather than the same month a year earlier.</li>
         </ul>
 
         <h3 id="n-units">Units</h3>
         <ul>
-          <li><b>Millions of dollars</b> are the amounts as published, not adjusted for inflation.</li>
-          <li><b>Millions of <span class="base-yr"></span> dollars</b> divide by Canada's consumer price index, set to average 100 in <span class="base-yr"></span>. A year-to-date or 12-month amount is divided by the average index over the months it covers.</li>
-          <li><b>Dollars per person</b> divide by Canada's population, averaged over the months covered. Monthly amounts are per person per month; year-to-date and 12-month amounts are per person over those months.</li>
-          <li><b><span class="base-yr"></span> dollars per person</b> make both adjustments.</li>
-          <li><b>Per cent of GDP</b> divides by nominal GDP over the same months, so a monthly amount is compared with one month's GDP and a 12-month total with a year's. Balances (cash and Table 7) are divided by GDP over the past 12 months.</li>
-          <li>Changes are taken after the adjustment, so the change from a year earlier in <span class="base-yr"></span> dollars is a real change, and the change in per cent of GDP is in percentage points.</li>
-          <li><b>Where the adjustments come from.</b> GDP, population and the consumer price index are annual series from the <a href="https://github.com/FONCanada/FONmacro" target="_blank" rel="noopener">FON macro database</a>, which draws on Statistics Canada. They are turned into monthly series that run in straight lines between mid-year points, with those points set so that each calendar year's months average to the annual figure (so a calendar year's 12-month total as a share of GDP matches the annual ratio). Months after the middle of <span class="macro-last"></span> continue the <span class="macro-growth"></span> growth rates until the next annual data are published, so recent adjusted figures will be revised.</li>
+          <li><b>Millions of dollars</b> are the amounts as published, with no adjustment for inflation.</li>
+          <li><b>Millions of <span class="base-yr"></span> dollars</b> adjust for inflation using Canada's consumer price index, which we set to average 100 in <span class="base-yr"></span>. For a year-to-date or 12-month amount, we use the average index over the months it covers.</li>
+          <li><b>Dollars per person</b> divide by Canada's population, averaged over the months covered. A monthly amount is per person per month, while a year-to-date or 12-month amount is per person over the whole period.</li>
+          <li><b><span class="base-yr"></span> dollars per person</b> adjust for both inflation and population.</li>
+          <li><b>Per cent of GDP</b> divides by nominal GDP over the same months. A monthly amount is compared with one month of GDP, and a 12-month total with a full year. Balances (cash and Table 7) are divided by GDP over the past 12 months.</li>
+          <li>We make these adjustments first and then calculate changes. A change in <span class="base-yr"></span> dollars is therefore a real change, and a change in per cent of GDP is in percentage points.</li>
+          <li><b>Where these data come from.</b> GDP, population and consumer prices are annual data from the <a href="https://github.com/FONCanada/FONmacro" target="_blank" rel="noopener">FON macro database</a>, which draws on Statistics Canada. We turn them into monthly series by drawing straight lines between mid-year points, and we set those points so that the months in each calendar year average to the annual figure. After the middle of <span class="macro-last"></span>, we assume each series keeps growing at its <span class="macro-growth"></span> rate until the next annual data are published. Recent adjusted figures will therefore be revised.</li>
         </ul>
 
         <h3 id="n-breaks">Gaps and changes in the tables</h3>
         <ul>
-          <li><b>Missing reports.</b> Tables 1, 2 and 5 are missing for most months of 2005 and 2006 (January to November 2005 and all of 2006), and a few months of Table 3 are missing then too. Lines break where a month is missing, and 12-month totals are blank until twelve months are available again.</li>
-          <li><b>Combined releases.</b> Some reports cover two months at once (April and May 2025, for example). The end-of-April cash balance, which those releases leave out, is derived as the end-of-May balance less May's change in cash.</li>
-          <li><b>Net actuarial losses.</b> Since September 2020, the reports show net actuarial losses on public sector pensions and other employee benefits separately. <b>Program expenses</b> in Table 1 is kept on the earlier, all-in definition: program expenses excluding net actuarial losses plus net actuarial losses.</li>
-          <li><b>Lines that come and go.</b> The tables have been reorganized several times, most notably in April 2018, when the department-by-department breakdown of transfers and operating spending in Table 3 was replaced. Lines that are no longer published are listed under <b>Discontinued lines</b>, with the years they cover.</li>
-          <li><b>Pollution pricing.</b> Fuel charge proceeds (Table 2) were published until March 2026. From April 2026, Finance Canada folds them, and COVID-19 income support for workers (Table 3), into other revenues and other transfer payments, restating the prior-year figures to match.</li>
-          <li><b>Renamed lines.</b> Lines keep one name throughout. Elderly benefits now appear in the report as the Old Age Security program, and the Canada Community-Building Fund as the Build Communities Strong Fund (Community Stream).</li>
-          <li>Totals may not add up exactly because of rounding in the published tables. Foreign exchange and derivative assets and liabilities in Table 7 are not included.</li>
+          <li><b>Missing reports.</b> Tables 1, 2 and 5 are missing from January to November 2005 and for all of 2006, along with a few months of Table 3. Lines break where a month is missing, and 12-month totals stay blank until 12 months are available again.</li>
+          <li><b>Combined reports.</b> Some reports cover two months at once, such as April and May 2025. These leave out the cash balance at the end of April, so we take the balance at the end of May and subtract the change in cash during May.</li>
+          <li><b>Net actuarial losses.</b> Since September 2020, the reports have shown net actuarial losses on public sector pensions and other employee benefits separately. We add them back to <b>Program expenses</b> in Table 1 so the line is comparable over time.</li>
+          <li><b>Lines that come and go.</b> The tables have been reorganized several times. The largest change was in April 2018, when the breakdown of transfers and operating spending by department in Table 3 was replaced. Lines that are no longer published are under <b>Discontinued lines</b>, with the years they cover.</li>
+          <li><b>Pollution pricing.</b> Fuel charge proceeds (Table 2) were published until March 2026. Since April 2026, Finance Canada has included them in other revenues, and has included COVID-19 income support for workers (Table 3) in other transfer payments. It restated the prior-year figures to match.</li>
+          <li><b>Renamed lines.</b> We keep one name for each line throughout. Elderly benefits now appear in the reports as the Old Age Security program, and the Canada Community-Building Fund as the Build Communities Strong Fund (Community Stream).</li>
+          <li>Totals may not add up exactly because the published figures are rounded. We leave out foreign exchange and derivative assets and liabilities in Table 7.</li>
+        </ul>
+
+        <h3 id="n-proj">Projections: what they show</h3>
+        <p>We use the results so far to project federal revenues, expenses and the budgetary balance for the full fiscal year. To be clear, this is a projection of what the March <a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html" target="_blank" rel="noopener"><i>Fiscal Monitor</i></a> will show for the 12 months from April. That is the department's preliminary, unaudited result. The audited <i>Public Accounts of Canada</i> come out in the fall and include year-end adjustments that can change the balance by several billion dollars. The <b>Full year</b> chart shows a projection for that final balance too (see <a href="#notes" data-goto="notes" data-section="n-pj-final">The final balance</a>, below).</p>
+        <p>Projections are always in billions of dollars and are not adjusted for inflation, whatever units you choose elsewhere. Expenses include net actuarial losses. April and May are usually reported together, so the first projection of each year comes with that report.</p>
+
+        <h3 id="n-pj-how">Projections: how they are made</h3>
+        <p>By the time a report comes out, we already know part of the year. Only the <b>remaining months</b> need a forecast, which we add to the total so far. We do this separately for nine items and then add them up:</p>
+        <ul>
+          <li><b>Revenues:</b> personal income tax, corporate income tax, non-resident income tax, GST, excise taxes and duties, EI premiums, and other revenues.</li>
+          <li><b>Expenses:</b> program expenses and public debt charges.</li>
+        </ul>
+        <p>We forecast the remaining months of each item in three ways and take a simple average:</p>
+        <ul>
+          <li><b>Same as last year.</b> The rest of this year matches the same months last year.</li>
+          <li><b>Bridge regression.</b> This uses past years to estimate how growth in the remaining months relates to growth so far this year, growth in the last three months, and growth last year. We estimate it separately for each item and each point in the year, and pull it toward the simple rule that growth so far will continue.</li>
+          <li><b>Seasonal ARIMA.</b> This is a time-series model of each item's month-by-month pattern, extended to March.</li>
+        </ul>
+        <p>Each method has its own weaknesses. The average has been more accurate than any one of them alone (see Track record, below).</p>
+
+        <h3 id="n-pj-ranges">Projections: ranges and probabilities</h3>
+        <p>The ranges are based on how far off this method would have been in the past. For every fiscal year since <span class="pj-bt0"></span>, we made the projection again using only the reports published at the time and compared it with what happened. We then apply those past misses to this year's projection. The 80% range covers the middle 80 per cent of them at the same point in the year, and the 50% and 95% ranges work the same way. Misses are in per cent for revenues and expenses, and as a share of expenses for the balance. We include the pandemic years, so the ranges are cautious and can be lopsided.</p>
+        <p>Each dot in <b>How sure?</b> applies the miss from one past year to this year's projection. The chance of a deficit above a given size comes from a smoothed version of those outcomes. <b>Uncertainty drivers</b> shows the typical error (one standard deviation) in each item's projection at this point in the year, measured by its effect on the balance.</p>
+
+        <h3 id="n-pj-final">Projections: the final balance (Public Accounts)</h3>
+        <p>After March, the government makes year-end adjustments. Some reflect taxes assessed once returns are filed, for example, and others reflect changes in the value of its assets and liabilities. The final balance is published in the <i>Public Accounts</i> in the fall. <span id="pj-gaps"></span></p>
+        <p>We found no pattern in those gaps that would improve the projection, so we project the same final balance as for March. But there is more uncertainty around it. To get the box and whiskers in the <b>Full year</b> chart, we combine every past miss of the projection with every past gap. The box covers the middle 50 per cent of the results and the whiskers cover the middle 80 per cent. The line in the box is the projection. <span id="pj-held"></span> That is why we call the whiskers a likely range and not an 80% range.</p>
+        <p>We show the final figure for the balance only. Everything else is in <i>Fiscal Monitor</i> terms. Revenues and expenses are both usually higher in the <i>Public Accounts</i>.</p>
+
+        <h3 id="n-pj-changed">Projections: what changed</h3>
+        <p>Each new report changes the projection for two reasons. The <b>surprise</b> is how far the new month was from what the previous projection expected. To get a figure for each month, we spread the forecast for the remaining months using last year's monthly pattern, and the dashed line in <b>Full year</b> does the same. The <b>revised outlook</b> is the rest of the change, which comes from a new forecast for the months still to come. You can also compare with <b>last year's outcome</b> to see how each item is projected to change from the previous fiscal year.</p>
+
+        <h3 id="n-pj-record">Projections: track record</h3>
+        <p>The table shows typical errors (root mean squared error) for projections made from May to February, in fiscal years <span class="pj-bt0"></span> to <span class="pj-bt1"></span>:</p>
+        <div class="tbl-wrap"><table id="pj-acc-tbl"></table></div>
+        <p class="tbl-note">These exclude 2020/21 to 2022/23, since every method was far less accurate during the pandemic. Errors shrink as the year goes on, as you can see in How sure?</p>
+
+        <h3 id="n-pj-limits">Projections: limits</h3>
+        <ul>
+          <li>We use only what is in the <i>Fiscal Monitor</i>. Budgets, fall economic statements, economic forecasts and policy announcements are not included. If a policy takes effect partway through the year, we pick it up only as it appears in the monthly results.</li>
+          <li>Some large entries are made in March, such as accruals for contingent liabilities or actuarial losses. These are hard to anticipate from the monthly results.</li>
+          <li>When Finance Canada moves something from one line to another, comparisons with last year can be off for a while. For example, pollution pricing proceeds are now in other revenues.</li>
+          <li>We chose the method's settings using the same past years we test it on, so it may be a little less accurate in practice than the track record suggests.</li>
         </ul>
 
         <h3 id="n-source">Source</h3>
-        <p>Department of Finance Canada, <a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html" target="_blank" rel="noopener"><i>The Fiscal Monitor</i></a>, monthly issues from <span class="m-first"></span>. Each month's report is at <code>canada.ca/en/department-finance/services/publications/fiscal-monitor/YYYY/MM.html</code>. GDP, population and prices: Finances of the Nation, <a href="https://github.com/FONCanada/FONmacro" target="_blank" rel="noopener">FON macro database</a>, from Statistics Canada.</p>
+        <p>The data are from the Department of Finance Canada's <a href="https://www.canada.ca/en/department-finance/services/publications/fiscal-monitor.html" target="_blank" rel="noopener"><i>Fiscal Monitor</i></a>, in monthly issues from <span class="m-first"></span>. You can find each report at <code>canada.ca/en/department-finance/services/publications/fiscal-monitor/YYYY/MM.html</code>. GDP, population and prices are from the Finances of the Nation <a href="https://github.com/FONCanada/FONmacro" target="_blank" rel="noopener">FON macro database</a>, based on Statistics Canada data. Final balances are from the department's <i>Fiscal Reference Tables</i>, as first published where available. The projections are by Finances of the Nation.</p>
 
         <h3 id="n-cite">How to cite</h3>
         <p id="cite"></p>
@@ -459,10 +598,14 @@
 
 <script src="data.js"></script>
 <script src="model.js"></script>
+<script src="projections/data.js"></script>
+<script src="projections/model.js"></script>
+<script src="projections/charts.js"></script>
+<script src="projections/interface.js"></script>
 <script>
 (function () {
   'use strict';
-  var D = window.FM_DATA, M = window.FMModel;
+  var D = window.FM_DATA, M = window.FMModel, PJ = window.FMProjections;
 
   /* ======================================================================
      Configuration
@@ -509,6 +652,7 @@
   function monthKey(t) { var d = ym(t); return d.y + '-' + (d.m < 10 ? '0' : '') + d.m; }
   function parseKey(s) { var a = /^(\d{4})-(\d{2})$/.exec(s || ''); if (!a) return null; var t = tOf(+a[1], +a[2]); return t >= 0 && t < N ? t : null; }
   function fyStart(t) { var d = ym(t); return d.m >= 4 ? d.y : d.y - 1; }
+  function fyMonth(t) { return (ym(t).m + 8) % 12 + 1; }   // April = 1
   function fyLabel(t) { var y = fyStart(t); return y + '/' + String(y + 1).slice(2); }
   // "April–July 2026", "April 2025–January 2026", or "April 2026"
   function ytdLabel(t) {
@@ -574,8 +718,8 @@
   // Months whose GDP, population and prices extend the last annual macro data
   function macroNote(tLast) {
     if (S.units === 'nom' || tLast < D.macro.extrap_from) return '';
-    return 'From ' + monthName(D.macro.extrap_from) + ' on, GDP, population and prices continue their ' + (D.macro.last_year - 1) + '–' + D.macro.last_year +
-      ' growth until annual data for ' + (D.macro.last_year + 1) + ' are available.';
+    return 'From ' + monthName(D.macro.extrap_from) + ' on, we assume GDP, population and prices keep growing at their ' + (D.macro.last_year - 1) + '–' + D.macro.last_year +
+      ' rates, since annual data for ' + (D.macro.last_year + 1) + ' are not out yet.';
   }
   function yearsOf(it) {
     if (it.first === null) return '';
@@ -608,7 +752,6 @@
      ====================================================================== */
   function buildControls() {
     var mon = $('mon');
-    REPORT_MONTHS.slice().reverse().forEach(function (t) { mon.appendChild(el('option', { value: t }, monthName(t))); });
     mon.addEventListener('change', function () { S.mon = +mon.value; update(); });
 
     var tbl = $('tbl');
@@ -677,25 +820,38 @@
     S.sel.splice(S.sel.indexOf(id), 1); update();
   }
 
+  // Report months in the menu: every report, or on the Projections tab those with a projection
+  var monFor = null;
+  function buildMonths() {
+    var proj = activeTab === 'projections';
+    if (monFor !== proj) {
+      monFor = proj; $('mon').innerHTML = '';
+      REPORT_MONTHS.slice().reverse().forEach(function (t) {
+        if (!proj || PJ.has(fyStart(t), fyMonth(t))) $('mon').appendChild(el('option', { value: t }, monthName(t)));
+      });
+    }
+    $('mon').value = proj && !PJ.has(fyStart(S.mon), fyMonth(S.mon)) ? tOf(PJ.fy, 3 + PJ.latest) : S.mon;
+  }
+
   function syncControls() {
-    $('mon').value = S.mon; $('tbl').value = S.tbl; $('meas').value = S.meas;
+    buildMonths(); $('tbl').value = S.tbl; $('meas').value = S.meas;
     $('from').value = S.from; $('to').value = S.to; $('units').value = S.units;
     $('units-hint').textContent = {
-      nom: 'As published.',
-      real: 'Deflated by the consumer price index (' + D.macro.base + ' = 100).',
+      nom: 'As published, with no adjustments.',
+      real: 'Adjusted for inflation using consumer prices.',
       pc: 'Divided by Canada\u2019s population.',
-      rpc: 'Deflated by the consumer price index and divided by population.',
-      gdp: 'Divided by GDP over the same months; balances by the past year\u2019s GDP.'
+      rpc: 'Adjusted for inflation and divided by Canada\u2019s population.',
+      gdp: 'Divided by GDP over the same months. Balances use GDP over the past year.'
     }[S.units];
     document.querySelectorAll('[data-col]').forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-col') === S.col ? 'true' : 'false'); });
     document.querySelectorAll('[data-span]').forEach(function (b) {
       var span = +b.getAttribute('data-span'), on = S.to === LAST && S.from === (span ? Math.max(0, LAST - span + 1) : 0);
       b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-checked', on ? 'true' : 'false');
     });
-    $('col-hint').textContent = S.col === 'm' ? 'Each month on its own.' : 'From April to the month shown, so it resets each April.';
-    $('meas-hint').textContent = S.meas === 'r12' ? 'Always adds up monthly values, so it ignores Monthly / Year to date.' :
-      S.meas === 'yoy' || S.meas === 'yoyp' ? 'Against the prior-year figure published in the same report.' :
-      S.meas === 'mom' || S.meas === 'momp' ? 'Needs both months’ reports.' : '';
+    $('col-hint').textContent = S.col === 'm' ? 'Each month on its own.' : 'Adds up from April to the month shown, so it starts over each April.';
+    $('meas-hint').textContent = S.meas === 'r12' ? 'Adds up the last 12 months, whichever of Monthly or Year to date you choose.' :
+      S.meas === 'yoy' || S.meas === 'yoyp' ? 'Compared with last year\u2019s figure, as published in the same report.' :
+      S.meas === 'mom' || S.meas === 'momp' ? 'Blank if either month\u2019s report is missing.' : '';
 
     document.querySelectorAll('#itemlist input').forEach(function (bx) {
       var id = +bx.value, on = S.sel.indexOf(id) >= 0, sw = bx.parentNode.querySelector('.sw');
@@ -723,6 +879,8 @@
 
   // Headline cards: Table 1, fiscal year to date, for the report month
   function renderKPIs() {
+    PJ.setMonth(fyStart(S.mon), fyMonth(S.mon));
+    if (activeTab === 'projections') { PJ.kpis(); return; }
     var t = S.mon, lbl = ytdLabel(t) + (S.units === 'real' || S.units === 'rpc' ? ', in ' + D.macro.base + ' dollars' : ''), lblp = ytdLabel(t - 12);
     function pr(id) { return M.pair(D, id, t, 'ytd', S.units); }
     var bal = pr(108), rev = pr(101), exp = pr(104);
@@ -730,6 +888,7 @@
     $('kpi1-v').textContent = isNum(bal.v) ? fmtV(bal.v) : 'n/a';
     $('kpi1-d').textContent = !isNum(bal.v) ? 'Table 1 is not in the ' + monthName(t) + ' report' :
       (bal.v < 0 ? 'Deficit' : 'Surplus') + '; ' + fmtV(bal.p) + ' in ' + lblp;
+    if (PJ.has(fyStart(t), fyMonth(t))) $('kpi1-d').innerHTML += '<br>' + PJ.cardLine(fyMonth(t));
     [['kpi2', 'Revenues', rev], ['kpi3', 'Program expenses', exp]].forEach(function (k) {
       var c = k[2];
       $(k[0] + '-k').textContent = k[1] + ', ' + lbl;
@@ -742,6 +901,7 @@
   function renderActive() {
     if (activeTab === 'time') chartTime();
     else if (activeTab === 'yoy') chartYoy();
+    else if (activeTab === 'projections') PJ.render();
     else if (activeTab === 'ttime') tableTime();
     else if (activeTab === 'stmt') tableStmt();
   }
@@ -975,11 +1135,11 @@ function footerH(W, narrow, pad) {
     var msg = [];
     var types = S.sel.map(function (id) { return M.typeOf(D, id); });
     if (types.indexOf('position') >= 0 && (S.meas === 'yoy' || S.meas === 'yoyp'))
-      msg.push('For Table 7 lines, the comparison is with March 31 of the previous fiscal year.');
+      msg.push('Lines from Table 7 are compared with March 31 of the previous fiscal year.');
     if (S.meas === 'r12' && types.some(function (k) { return k !== 'flow'; }))
-      msg.push('12-month totals are blank for balances (cash and Table 7 lines).');
+      msg.push('Balances (cash and Table 7) have no 12-month total, so those lines are blank.');
     if (types.some(function (k) { return k !== 'flow'; }) && S.meas !== 'r12')
-      msg.push('Balances are the same in Monthly and Year to date.');
+      msg.push('Balances are the same whether you choose Monthly or Year to date.');
     if (macroNote(S.to)) msg.push(macroNote(S.to));
     var co = $('time-callout');
     co.hidden = !msg.length;
@@ -1008,7 +1168,7 @@ function footerH(W, narrow, pad) {
     }).filter(function (r) { return r.v !== null || r.p !== null; });
 
     var title = tb.title + ': ' + per.cur + (type === 'position' ? ' and March 31, ' + fyStart(t) : ', compared with a year earlier');
-    var ut = unitText('level'), subtitle = ut.charAt(0).toUpperCase() + ut.slice(1) + '. Bars show ' + per.cur + '; black markers show ' + per.prior + ', as published in the ' + monthName(t) + ' report.';
+    var ut = unitText('level'), subtitle = ut.charAt(0).toUpperCase() + ut.slice(1) + '. The bars show ' + per.cur + ' and the black markers show ' + per.prior + ', both from the ' + monthName(t) + ' report.';
     if (tbl !== 7 && rows.some(function (r) { return r.it.type === 'balance'; })) subtitle += ' Cash balances are at the end of the month.';
     svg.setAttribute('aria-label', title + '. ' + subtitle);
     var header = frame(svg, W, narrow, pad, { title: title, subtitle: subtitle, legend: [{ name: per.cur, color: '#396ab1' }, { name: per.prior, kind: 'tick' }] });
@@ -1200,7 +1360,7 @@ function footerH(W, narrow, pad) {
     img.onload = function () {
       var c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale;
       var ctx = c.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(img, 0, 0, w, h);
-      try { c.toBlob(function (b) { saveBlob(b, fileStem(hostId === 'chart-time' ? 'time' : 'versus-last-year') + '.png'); }); }
+      try { c.toBlob(function (b) { saveBlob(b, (hostId.indexOf('pj-') === 0 ? PJ.fileStem(hostId) : fileStem(hostId === 'chart-time' ? 'time' : 'versus-last-year')) + '.png'); }); }
       catch (err) { toast('PNG export is unavailable in this preview. It works in the built file.'); }
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
@@ -1246,6 +1406,7 @@ function footerH(W, narrow, pad) {
     if (S.meas !== DEFAULTS.meas) p.push('m=' + S.meas);
     if (S.units !== DEFAULTS.units) p.push('u=' + S.units);
     ['from', 'to', 'mon'].forEach(function (k) { if (S[k] !== DEFAULTS[k]) p.push(k + '=' + monthKey(S[k])); });
+    p = p.concat(PJ.hash());
     if (activeTab !== 'time') p.push('tab=' + activeTab);
     var h = p.length === 1 && activeTab !== 'time' ? '#' + activeTab : (p.length ? '#' + p.join('&') : '');
     try { history.replaceState(null, '', h || location.pathname + location.search); } catch (e) { /* sandboxed preview */ }
@@ -1267,6 +1428,7 @@ function footerH(W, narrow, pad) {
     ['from', 'to'].forEach(function (k) { var t = parseKey(q[k]); if (t !== null) S[k] = t; });
     var tm = parseKey(q.mon); if (tm !== null && REPORT_MONTHS.indexOf(tm) >= 0) S.mon = tm;
     if (S.from > S.to) S.from = S.to;
+    PJ.readHash(q);
     if (q.tab && document.querySelector('[data-tab="' + q.tab + '"]')) activeTab = q.tab;
   }
 
@@ -1313,6 +1475,7 @@ function footerH(W, narrow, pad) {
   }
   // The visible part of the tool, in its own coordinates (for tooltips)
   function visTop() { return VIEW ? Math.max(0, VIEW.top) : 0; }
+  window.FC_VIS = function () { return { top: visTop(), bottom: visBottom() }; };
   function visBottom() { return VIEW ? VIEW.top + VIEW.height : window.innerHeight; }
   function isNarrow() { return ROOT.classList.contains('narrow'); }
   function layout() {
@@ -1320,13 +1483,15 @@ function footerH(W, narrow, pad) {
     ROOT.classList.toggle('narrow', narrow);
     ROOT.classList.toggle('phone', w < PHONE);
     ROOT.classList.toggle('notes-on', activeTab === 'notes');
+    ROOT.classList.toggle('proj', activeTab === 'projections');
+    if (activeTab === 'projections') pane = 'show';
     if (narrow === wasNarrow) return;
     wasNarrow = narrow;
     $('intro').open = !narrow;
     // the government buttons: above the headline numbers when narrow, in the sidebar when wide
     var box = $('mon-box');
     if (narrow) $('scope').appendChild(box);
-    else { var nx = $('tbl-h2'); nx.parentNode.insertBefore(box, nx); }
+    else { var nx = $('pj-controls'); nx.parentNode.insertBefore(box, nx); }
   }
   // Settings panel tabs (narrow screens): one group of settings at a time
   var PANES = [['show', 'What to show'], ['years', 'Months'], ['dl', 'Download data']];
@@ -1433,8 +1598,9 @@ function footerH(W, narrow, pad) {
 
     readHash();
     buildControls();
+    PJ.init({ update: update, writeHash: writeHash, postHeight: postHeight, saveBlob: saveBlob, csvQ: csvQ, citation: citation });
 
-    $('reset').addEventListener('click', function () { S = clone(DEFAULTS); slots = {}; buildItemList(); update(); toast('Reset to the default view'); });
+    $('reset').addEventListener('click', function () { S = clone(DEFAULTS); slots = {}; PJ.reset(); buildItemList(); update(); toast('Reset to the default view'); });
     $('share').addEventListener('click', function () {
       var h = writeHash();
       var url = HOST ? HOST.location.href : PAGE ? PAGE + h : location.href, done = function () { toast('Link to this view copied'); };

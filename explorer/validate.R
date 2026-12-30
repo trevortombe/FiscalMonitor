@@ -13,10 +13,11 @@
 #     the rules set out at the top of model.js
 #   * the lines in each month's statement, against the lines in that month's report
 #   * the default month, which should be the newest one
+#   * the Projections tab (projections/validate.R)
 # Ends with PASS or FAIL. Run build.R first.
 #
 # Usage: set the working directory to this folder, then source("validate.R").
-# Requires: dplyr, readr, jsonlite, V8
+# Requires: dplyr, tidyr, readr, jsonlite, V8
 # =============================================================================
 suppressPackageStartupMessages({ library(dplyr); library(readr); library(jsonlite); library(V8) })
 
@@ -87,7 +88,7 @@ interp <- function(var) {
   for (i in 1:200) { mu <- tapply(f(A), yr, mean)[as.character(a$Year)]; if (max(abs(mu / a$Value - 1)) < 1e-12) break; A <- A * a$Value / mu }
   list(v = f(A)[match(tt, g)], all = f(A), yr = yr, a = a)
 }
-ci <- interp("Canada-Wide CPI (2020=100)"); pi_ <- interp("Population"); gi <- interp("Nominal GDP (Millions)")
+ci <- interp("Canada-Wide CPI (2025=100)"); pi_ <- interp("Population"); gi <- interp("Nominal GDP (Millions)")
 want_cpi <- round(ci$v / ci$a$Value[ci$a$Year == base] * 100, 6)
 want_pop <- round(pi_$v); want_gdp <- round(gi$v / 12, 3)
 CPI <- ct$get("FM_DATA.macro.cpi"); POP <- as.numeric(ct$get("FM_DATA.macro.pop")); GDP <- ct$get("FM_DATA.macro.gdp")
@@ -171,5 +172,8 @@ last_js <- ct$eval("(function () { var L = -1; for (var t = 0; t < FM_DATA.n; t+
 ok <- as.integer(last_js) == max(fm$t)
 cat(sprintf("  %-44s %s\n", "newest month is the default", if (ok) "ok" else "MISMATCH"))
 fails <- fails + !ok
+
+# ---- 6. The Projections tab ---------------------------------------------------------------
+fails <- fails + source("projections/validate.R", local = new.env())$value
 
 cat(if (fails == 0) "\nPASS\n" else paste0("\nFAIL (", fails, " mismatches)\n"))
